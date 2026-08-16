@@ -1,0 +1,18 @@
+# Managed by Ansible - Hardened SSHD Configuration
+Port {{ hardening_ssh_port }}
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+PermitRootLogin {{ hardening_ssh_permit_root_login }}
+PasswordAuthentication {{ hardening_ssh_password_authentication }}
+PermitEmptyPasswords no
+PubkeyAuthentication yes
+X11Forwarding {{ hardening_ssh_x11_forwarding }}
+MaxAuthTries {{ hardening_ssh_max_auth_tries }}
+ClientAliveInterval 300
+ClientAliveCountMax 2
+UsePAM yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server
