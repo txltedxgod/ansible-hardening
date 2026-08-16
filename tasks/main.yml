@@ -1,0 +1,12 @@
+---
+- name: Apply OS Hardening Suite
+  ansible.builtin.include_tasks: ssh.yml
+
+- name: Apply Firewall Rules
+  ansible.builtin.include_tasks: ufw.yml
+
+- name: Apply Intrusion Prevention
+  ansible.builtin.include_tasks: fail2ban.yml
+
+- name: Apply Kernel Sysctl Parameters
+  ansible.builtin.include_tasks: sysctl.yml

@@ -1,0 +1,9 @@
+---
+- name: Apply Hardened & Optimized Kernel Sysctl Parameters
+  ansible.builtin.template:
+    src: 99-security.conf.j2
+    dest: /etc/sysctl.d/99-security.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload Sysctl
