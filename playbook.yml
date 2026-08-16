@@ -1,0 +1,13 @@
+---
+- name: Hardening Production Linux Nodes
+  hosts: all
+  become: true
+  roles:
+    - role: ansible-hardening
+      vars:
+        hardening_ssh_port: 2222
+        hardening_ufw_allow_ports:
+          - 2222
+          - 80
+          - 443
+          - 6443
