@@ -1,0 +1,23 @@
+---
+- name: Install fail2ban
+  ansible.builtin.package:
+    name: fail2ban
+    state: present
+  when: hardening_fail2ban_enabled
+
+- name: Configure fail2ban jail rules
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Fail2ban
+  when: hardening_fail2ban_enabled
+
+- name: Ensure fail2ban service is active
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true
+  when: hardening_fail2ban_enabled
