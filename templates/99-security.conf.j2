@@ -13,9 +13,11 @@ net.ipv6.conf.all.accept_redirects = 0
 net.ipv4.tcp_syncookies = 1
 net.ipv4.tcp_max_syn_backlog = 4096
 
+{% if hardening_sysctl_tcp_bbr %}
 # TCP BBR Congestion Control & Buffer Tuning
 net.core.default_qdisc = fq
 net.ipv4.tcp_congestion_control = bbr
+{% endif %}
 
 # Max connection backlog
 net.core.somaxconn = 65535
