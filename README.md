@@ -1,5 +1,7 @@
 # ansible-hardening
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Production-ready Linux OS security baseline, SSH hardening, UFW firewall, fail2ban, and TCP BBR kernel tuning **Ansible Role**.
 
 [![Ansible](https://img.shields.io/badge/Ansible-2.15%2B-EE0000?style=flat-square&logo=ansible)](https://ansible.com)
