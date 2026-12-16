@@ -1,4 +1,4 @@
-name: Lint & Validate CI
+name: Ansible Lint & Syntax Check
 
 on:
   push:
@@ -11,6 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate syntax
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible & ansible-lint
         run: |
-          echo "Validating syntax and manifests..."
+          pip install --upgrade pip ansible-core ansible-lint yamllint
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Run yamllint
+        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .
+
+      - name: Run Ansible syntax check
+        run: ANSIBLE_ROLES_PATH=.. ansible-playbook -i "localhost," --syntax-check playbook.yml
+
+      - name: Run ansible-lint
+        run: ansible-lint

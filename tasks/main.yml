@@ -4,9 +4,11 @@
 
 - name: Apply Firewall Rules
   ansible.builtin.include_tasks: ufw.yml
+  when: hardening_ufw_enabled | bool
 
 - name: Apply Intrusion Prevention
   ansible.builtin.include_tasks: fail2ban.yml
+  when: hardening_fail2ban_enabled | bool
 
 - name: Apply Kernel Sysctl Parameters
   ansible.builtin.include_tasks: sysctl.yml
