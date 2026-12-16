@@ -23,7 +23,7 @@ jobs:
           ansible-galaxy collection install -r requirements.yml
 
       - name: Run yamllint
-        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" .
+        run: yamllint -d relaxed .
 
       - name: Run Ansible syntax check
         run: ANSIBLE_ROLES_PATH=.. ansible-playbook -i "localhost," --syntax-check playbook.yml
